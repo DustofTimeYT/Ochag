@@ -2,10 +2,10 @@
 
 /// <summary>
 /// Конфигурация для настройки босса в инспекторе
-/// (<see cref="EnemyConfig"/>).
+/// (<see cref="EntityConfig"/>).
 /// </summary>
 [CreateAssetMenu(fileName = "NewBossEnemyConfig", menuName = "Configs/BossEnemyConfig")]
-public class BossEnemyConfig : EnemyConfig
+public class BossEnemyConfig : EntityConfig
 {
     // Тут будут анимации
 }

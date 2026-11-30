@@ -2,10 +2,10 @@
 
 /// <summary>
 /// Конфигурация для настройки обычного врага в инспекторе
-/// (<see cref="EnemyConfig"/>).
+/// (<see cref="EntityConfig"/>).
 /// </summary>
 [CreateAssetMenu(fileName = "NewCommonEnemyConfig", menuName = "Configs/CommonEnemyConfig")]
-public class CommonEnemyConfig : EnemyConfig
+public class CommonEnemyConfig : EntityConfig
 {
     // Тут будут анимации
 }

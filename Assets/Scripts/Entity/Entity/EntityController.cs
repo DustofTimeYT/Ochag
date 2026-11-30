@@ -1,4 +1,5 @@
 using Reflex.Attributes;
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -7,12 +8,29 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 public abstract class EntityController : MonoBehaviour
 {
+    [Header("Ссылки на контроллеры")]
     [SerializeField] protected Animator _animator;
     [SerializeField] protected CharacterController _characterController;
+    protected IMoveControl MoveControl { get; private set; }
+    protected ITickable Tickable { get; private set; }
+    protected IBattleModeControl BattleModeControl { get; private set; }
+    protected IDodgeControl DodgeControl { get; private set; }
+
+    [Header("Настройки физики")]
     [SerializeField] private float _gravity = -20f;
 
-    [Range(1f, 50f)]
-    [SerializeField] private float _rotationSpeed = 10f;
+    [Header("Настройки управления")]
+    [Range(1f, 50f)] [SerializeField] private float _rotationSpeed = 10f;
+    private float _verticalVelocity;
+    private bool _isPreparingJump;
+
+    [Header("Настройки управления в режиме битвы")]
+
+    private bool _isBattleMode;
+    private bool _isDodging;
+    private float _dodgeTimer;
+    private float _dodgeCooldownTimer;
+    private Vector3 _dodgeDirection;
 
     [Header("Настройки проверки земли")]
 
@@ -31,17 +49,15 @@ public abstract class EntityController : MonoBehaviour
     /// </summary>
     [Range(-0.5f, 0.5f)]
     [SerializeField] private float _groundCheckOffset = 0.05f;
-
-    protected IMoveControl MoveControl { get; private set; }
-
-    protected ITickable Tickable { get; private set; }
-    private float _verticalVelocity;
+    private bool _isRawGrounded;
 
     [Inject]
-    public void Init(IMoveControl moveControl, ITickable tickable)
+    public void Init(IMoveControl moveControl, ITickable tickable, IBattleModeControl battleModeControl, IDodgeControl dodgeControl)
     {
         MoveControl = moveControl;
         Tickable = tickable;
+        BattleModeControl = battleModeControl;
+        DodgeControl = dodgeControl;
     }
 
     /// <summary>
@@ -57,6 +73,14 @@ public abstract class EntityController : MonoBehaviour
         }
     }
 
+    protected virtual void Update()
+    {
+        Locomotion();
+        Tick();
+    }
+
+    // Вспомогательные методы
+
     /// <summary>
     /// Проверяет наличие всех обязательных компонентов на текущем или дочерних объектах.
     /// </summary>
@@ -66,12 +90,6 @@ public abstract class EntityController : MonoBehaviour
         return
             this.CheckComponentInChildren(ref _animator) &
             this.CheckComponent(ref _characterController);
-    }
-
-    private void Update()
-    {
-        Locomotion();
-        Tick();
     }
 
     private void Tick()
@@ -85,19 +103,90 @@ public abstract class EntityController : MonoBehaviour
     {
         if (MoveControl == null) return;
 
+        UpdateBattleMode();
+
+        if (_dodgeCooldownTimer > 0f)
+            _dodgeCooldownTimer -= Time.deltaTime;
+
+        if (UpdateDodge())
+            return;
+
         Move();
         Jump();
     }
 
-    /// <summary>
-    /// Находит виртуальное положения сферы-чекера для проверки земли 
-    /// </summary>
-    /// <returns>Положение виртуальной сферы-чекера</returns>
-    private Vector3 GetGroundCheckPosition()
+    // Режим боя
+
+    private void UpdateBattleMode()
     {
-        float bottomY = _characterController.center.y - (_characterController.height * 0.5f) + _checkRadius - _groundCheckOffset;
-        return transform.position + new Vector3(_characterController.center.x, bottomY, _characterController.center.z);
+        bool requested = IsBattleModeRequested();
+        if (_isBattleMode == requested) return;
+
+        _isBattleMode = requested;
+        _animator.SetBool(AnimatorParams.BattleMode, _isBattleMode);
+        BattleModeControl?.SetBattleMode(_isBattleMode);
     }
+
+    private bool UpdateDodge()
+    {
+        if (DodgeControl == null) return false;
+
+        if (_isDodging)
+        {
+            _dodgeTimer -= Time.deltaTime;
+
+            float dodgeSpeed = DodgeControl.DodgeDuration > 0f
+                ? DodgeControl.DodgeDistance / DodgeControl.DodgeDuration
+                : 0f;
+
+            Vector3 movement = _dodgeDirection * dodgeSpeed;
+            movement.y = _verticalVelocity;
+            _characterController.Move(movement * Time.deltaTime);
+
+            _verticalVelocity += _gravity * Time.deltaTime;
+
+            if (_dodgeTimer <= 0f)
+            {
+                _isDodging = false;
+                DodgeControl.SetDodging(false);
+                _dodgeCooldownTimer = DodgeControl.DodgeCooldown;
+            }
+
+            return true;
+        }
+
+        if (_isRawGrounded && !_isPreparingJump && _dodgeCooldownTimer <= 0f && ConsumeDodgeInput())
+        {
+            if (DodgeControl.TryStartDodge())
+            {
+                Vector3 inputDir = GetMoveDirection();
+                if (inputDir.sqrMagnitude > 0.01f)
+                {
+                    _dodgeDirection = inputDir.normalized;
+                }
+                else
+                {
+                    Vector3 forward = transform.forward;
+                    forward.y = 0f;
+                    _dodgeDirection = forward.sqrMagnitude > 0.001f ? forward.normalized : Vector3.forward;
+                }
+
+                transform.rotation = Quaternion.LookRotation(_dodgeDirection);
+
+                _isDodging = true;
+                _dodgeTimer = DodgeControl.DodgeDuration;
+                DodgeControl.SetDodging(true);
+
+                _animator.SetBool(AnimatorParams.Sprint, false);
+                _animator.SetTrigger(AnimatorParams.Dodge);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Проверка земли
 
     /// <summary>
     /// Проверяет стоит ли энтити на земле
@@ -114,6 +203,16 @@ public abstract class EntityController : MonoBehaviour
     }
 
     /// <summary>
+    /// Находит виртуальное положения сферы-чекера для проверки земли 
+    /// </summary>
+    /// <returns>Положение виртуальной сферы-чекера</returns>
+    private Vector3 GetGroundCheckPosition()
+    {
+        float bottomY = _characterController.center.y - (_characterController.height * 0.5f) + _checkRadius - _groundCheckOffset;
+        return transform.position + new Vector3(_characterController.center.x, bottomY, _characterController.center.z);
+    }
+
+    /// <summary>
     /// Отрисовка сферы-чекера в окне Scene, чтобы визуально видеть зону проверки
     /// </summary>
     private void OnDrawGizmosSelected()
@@ -125,37 +224,57 @@ public abstract class EntityController : MonoBehaviour
         Gizmos.DrawWireSphere(GetGroundCheckPosition(), _checkRadius);
     }
 
+    // Обработка прыжка
+
     private void Jump()
     {
-        bool isOnGround = GroundCheck();
-        // прижимаем к земле энтити
-        if (isOnGround && _verticalVelocity < 0f)
+        _isRawGrounded = GroundCheck();
+
+        // Прижимаем к земле энтити
+        if (_isRawGrounded && _verticalVelocity < 0f)
         {
             _verticalVelocity = -2f;
         }
 
-        // совершаем прыжок
-        if (isOnGround && ConsumeJumpInput())
+        // 2. Разрешаем старт прыжка
+        if (_isRawGrounded && ConsumeJumpInput() && !_isPreparingJump)
         {
+            _isPreparingJump = true;
             _animator.SetTrigger(AnimatorParams.Jump);
-            _verticalVelocity = Mathf.Sqrt(MoveControl.MaxJumpHeight * -2f * _gravity);
         }
 
-        _animator.SetBool(AnimatorParams.IsGrounded, isOnGround);
-
+        _animator.SetBool(AnimatorParams.IsGrounded, _isRawGrounded);
         _verticalVelocity += _gravity * Time.deltaTime;
     }
 
+    /// <summary>
+    /// Вызывается через Animation Event в кадре отрыва ног от земли.
+    /// </summary>
+    public void OnJumpTakeoff()
+    {
+        if (!_isPreparingJump) return;
+
+        _isPreparingJump = false;
+        _verticalVelocity = Mathf.Sqrt(MoveControl.MaxJumpHeight * -2f * _gravity);
+    }
+
+    // Обработка движения
+    string test;
+    /// <summary>
+    /// Определение вида (шаг/бег/спринт) движения энтити
+    /// </summary>
     private void Move()
     {
         Vector3 dir = GetMoveDirection();
 
-        if (ConsumeSprintingInput() && dir.sqrMagnitude > 0.01f) // Проверяем нажата ли кнопка спринта и движется ли энтити.
+        if (_isPreparingJump) return;
+
+        if (ConsumeSprintingInput() && dir.sqrMagnitude > 0.01f)
         {
-            if (MoveControl.TrySprint(Time.deltaTime)) // Проверяем хватает ли стамины.
+            if (MoveControl.TrySprint(Time.deltaTime))
             {
                 _animator.SetBool(AnimatorParams.Sprint, true);
-                Move(MoveControl.MaxSprintingSpeed, dir, 1);
+                Move(MoveControl.MaxSprintingSpeed, dir, 1f, true);
                 return;
             }
         }
@@ -163,11 +282,11 @@ public abstract class EntityController : MonoBehaviour
 
         if (ConsumeWalkingInput())
         {
-            Move(MoveControl.MaxWalkingSpeed, dir, 0.2f);
+            Move(MoveControl.MaxWalkingSpeed, dir, 0.2f, false);
         }
         else
         {
-            Move(MoveControl.MaxRunningSpeed, dir, 1);
+            Move(MoveControl.MaxRunningSpeed, dir, 1f, false);
         }
     }
 
@@ -175,25 +294,61 @@ public abstract class EntityController : MonoBehaviour
     /// Для перемещения и поворота энтити на сцене.
     /// </summary>
     /// <param name="speed">Скорость перемещения энтити.</param>
-    /// <param name="stateDir"></param>
-    private void Move(float speed, Vector3 dir, float stateDir)
+    /// <param name="dir">Направление движения в мировых координатах.</param>
+    /// <param name="stateDir">Множитель анимации скорости (0.2 для шага, 1 для бега).</param>
+    /// <param name="isSprinting">Активен ли в данный момент спринт.</param>
+    private void Move(float speed, Vector3 dir, float stateDir, bool isSprinting)
     {
-        // поворачиваем энтити по направлению движения
-        //Vector3 dir = GetMoveDirection();
+        Vector3? targetPos = GetTargetPosition();
 
-        _animator.SetFloat(AnimatorParams.Horizontal, Mathf.Min(Mathf.Abs(dir.z) + Mathf.Abs(dir.x), stateDir));
-
-        if (dir.sqrMagnitude > 0.01f)
+        if (dir.magnitude < 0.08f)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(dir);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, _rotationSpeed * Time.deltaTime);
+            dir = Vector3.zero;
         }
 
-        // перемещаем энтити
+        // Стрейфы и фиксация взгляда включаются только в боевом режиме, при наличии цели и без спринта
+        if (_isBattleMode && targetPos.HasValue && !isSprinting)
+        {
+            if (targetPos.HasValue)
+            {
+                Vector3 toTarget = targetPos.Value - transform.position;
+                toTarget.y = 0f;
+                if (toTarget.sqrMagnitude > 0.001f)
+                {
+                    Quaternion targetRotation = Quaternion.LookRotation(toTarget);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, _rotationSpeed * Time.deltaTime);
+                }
+            }
+
+            Vector3 localDir = transform.InverseTransformDirection(dir) * stateDir;
+            _animator.SetFloat(AnimatorParams.Horizontal, localDir.x);
+            _animator.SetFloat(AnimatorParams.Vertical, localDir.z);
+        }
+        else
+        {
+            // Вне боя или во время спринта поворачиваемся лицом по направлению движения
+            float animSpeed = isSprinting ? 1f : dir.magnitude * stateDir;
+            _animator.SetFloat(AnimatorParams.Horizontal, animSpeed);
+            _animator.SetFloat(AnimatorParams.Vertical, 0f);
+
+            if (dir.sqrMagnitude > 0.01f)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(dir);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, _rotationSpeed * Time.deltaTime);
+            }
+        }
+
+        // Перемещаем энтити
         Vector3 movement = dir * speed;
         movement.y = _verticalVelocity;
+        /*
+        string test1 = $"speed={speed} | dirMag={dir.magnitude:F2} | isSprinting={isSprinting} | H={_animator.GetFloat(AnimatorParams.Horizontal):F2} | SprintBool={_animator.GetBool(AnimatorParams.Sprint)}";
+        if (test != test1) Debug.Log(test);
+        test = test1;*/
         _characterController.Move(movement * Time.deltaTime);
     }
+
+    // Виртуальные и абстрактные методы
 
     /// <summary>
     /// Получаем направление движения, для перемещения на сцене.
@@ -218,4 +373,25 @@ public abstract class EntityController : MonoBehaviour
     /// </summary>
     /// <returns><see langword="true"/>, если нужно переключиться на спринт; иначе — <see langword="false"/>.</returns>
     protected virtual bool ConsumeSprintingInput() => false;
+
+    /// <summary>
+    /// Определяет, должен ли персонаж находиться в боевом режиме.
+    /// </summary>
+    protected virtual bool IsBattleModeRequested() => false;
+
+    /// <summary>
+    /// Возвращает мировую позицию текущей цели в боевом режиме (если цель захвачена).
+    /// </summary>
+    protected virtual Vector3? GetTargetPosition() => null;
+
+    /// <summary>
+    /// Указывает, подаётся ли сейчас активный ввод движения (без учёта сглаживания).
+    /// </summary>
+    protected virtual bool HasMoveInput() => GetMoveDirection().sqrMagnitude > 0.01f;
+
+    /// <summary>
+    /// Подтверждение переката/уворота от класса-наследника.
+    /// </summary>
+    /// <returns><see langword="true"/>, если нужно совершить перекат/уворот; иначе — <see langword="false"/>.</returns>
+    protected virtual bool ConsumeDodgeInput() => false;
 }
