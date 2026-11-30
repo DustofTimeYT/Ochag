@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="IsometricCameraController" Collapsed="true">
+    <Position X="32.25" Y="12.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAQAACAAAAAAAAAAAAIABAAAFAoIAAAIAAEAEBAEA=</HashCode>
+      <FileName>F:\Ochag\Assets\Scripts\Camera\IsometricCameraController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EntityModel&lt;TSessionData, TGameLogic&gt;" BaseTypeListCollapsed="true">
+    <Position X="26.75" Y="11.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAEAIAACAAAAAEQAIAAGAQAAAAAAAAIAAEACAAgQCE=</HashCode>
+      <FileName>Entity\EntityModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="EntityConfig">
+    <Position X="23.75" Y="11.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAmCAAACAEAAgARAAgAWAAQBjIAAAAIBAAAQAMgAAE=</HashCode>
+      <FileName>Entity\EntityConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CombatTarget" Collapsed="true">
+    <Position X="34" Y="11.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAA=</HashCode>
+      <FileName>Entity\CombatTarget.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="EntityController">
+    <Position X="20.75" Y="11.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAUBQAwGA4ISAABAjAAFCCAAEAhAAAAIaQACSYAAUEA=</HashCode>
+      <FileName>Entity\EntityController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Entity.EntitySessionData">
+    <Position X="26.75" Y="19.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEgAAACAMAAgARAIAAWAAQAAAABAIIAAAAAAAgACE=</HashCode>
+      <FileName>Entity\EntitySessionData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Entity.EntityGameLogic">
+    <Position X="29.75" Y="11.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAIAAAAAAEAAQAAAAAAAAAAAAAIAAAAAAAAAAA=</HashCode>
+      <FileName>Entity\EntityGameLogic.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AnimatorParams" Collapsed="true">
+    <Position X="32.25" Y="11.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEEAAAAAkBAAACAEAAAAEYAQAAAEAAAAAABCgAAAAA=</HashCode>
+      <FileName>F:\Ochag\Assets\Scripts\Utils\AnimatorParams.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SceneInstaller" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="34" Y="12.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABAAAAAAAAAAAAAAAAAAAAAAAAACAAAABAAAAAAAA=</HashCode>
+      <FileName>F:\Ochag\Assets\Scripts\Utils\SceneInstaller.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ComponentExtensions" Collapsed="true">
+    <Position X="35.75" Y="11.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAABAAAAAAAACAAgAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>F:\Ochag\Assets\Scripts\Utils\ComponentExtensions.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Character.CharacterGameLogic">
+    <Position X="29.75" Y="13.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Character\CharacterGameLogic.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Character.CharacterSessionData">
+    <Position X="26.75" Y="24.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Character\CharacterSessionData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CharacterModel">
+    <Position X="26.75" Y="17" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Character\CharacterModel.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="CharacterConfig">
+    <Position X="23.75" Y="18.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Character\CharacterConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TargetSelector" Collapsed="true">
+    <Position X="35.75" Y="12.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIQAAAACAAYMAAgABAAIEIAAAAABAEEAAABAECAQAAA=</HashCode>
+      <FileName>Character\TargetSelector.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PlayerController">
+    <Position X="20.75" Y="21.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAQBQAAAAAAQgCAAIAAQACAIEBAAgAQAQAADCZBoAHA=</HashCode>
+      <FileName>Character\PlayerController.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="IBattleModeControl" Collapsed="true">
+    <Position X="32.25" Y="13.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entity\IBattleModeControl.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="IMoveControl" Collapsed="true">
+    <Position X="35.75" Y="14.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAQAAAACAAAAAAAAAAAAAEAAAAgAAE=</HashCode>
+      <FileName>Entity\IMoveControl.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="IHPReadonly" Collapsed="true">
+    <Position X="34" Y="14.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Entity\IHPReadonly.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="IBattleModeReadonly" Collapsed="true">
+    <Position X="34" Y="13.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA=</HashCode>
+      <FileName>Entity\IBattleModeReadonly.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="IDodgeControl" Collapsed="true">
+    <Position X="32.25" Y="14.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEAIAACAAAAAEAAAAAAAAAAAAAAAAIAAAAAAAAAAA=</HashCode>
+      <FileName>Entity\IDodgeControl.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="ITickable" Collapsed="true">
+    <Position X="32.25" Y="15" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA=</HashCode>
+      <FileName>Entity\ITickable.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="ICharacterControl" Collapsed="true">
+    <Position X="35.75" Y="13.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Character\ICharacterControl.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
