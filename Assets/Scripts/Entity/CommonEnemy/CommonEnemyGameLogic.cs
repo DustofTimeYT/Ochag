@@ -1,12 +1,12 @@
-using Enemy;
+using Entity;
 
 namespace CommonEnemy
 {
     /// <summary>
     /// Базовый класс логики обычного врага.
-    /// Наследует <see cref="EnemyGameLogic"/>.
+    /// Наследует <see cref="EntityGameLogic"/>.
     /// </summary>
-    public class CommonEnemyGameLogic : EnemyGameLogic
+    public class CommonEnemyGameLogic : EntityGameLogic
     {
 
     }

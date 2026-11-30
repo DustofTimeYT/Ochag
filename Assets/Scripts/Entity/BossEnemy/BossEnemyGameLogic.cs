@@ -1,12 +1,12 @@
-using Enemy;
+using Entity;
 
 namespace BossEnemy
 {
     /// <summary>
     /// Базовый класс логики босса.
-    /// Наследует <see cref="EnemyGameLogic"/>.
+    /// Наследует <see cref="EntityGameLogic"/>.
     /// </summary>
-    public class BossEnemyGameLogic : EnemyGameLogic
+    public class BossEnemyGameLogic : EntityGameLogic
     {
 
     }
