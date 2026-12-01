@@ -8,7 +8,10 @@ using UnityEngine;
 /// </summary>
 /// <typeparam name="TSessionData">Тип данных сессии (наследник <see cref="EntitySessionData"/>).</typeparam>
 /// <typeparam name="TGameLogic">Тип игровой логики (наследник <see cref="EntityGameLogic"/>).</typeparam>
-public abstract class EntityModel<TSessionData, TGameLogic> : IMoveControl, IBattleModeReadonly, IBattleModeControl, ITickable, IHPReadonly, IDodgeControl
+public abstract class EntityModel<TSessionData, TGameLogic> : 
+    IMoveControl, IBattleModeControl, IDodgeControl,
+    IHPReadonly, IStatsReadonly, IBattleModeReadonly,
+    ITickable
     where TSessionData : EntitySessionData
     where TGameLogic : EntityGameLogic
 {
@@ -19,22 +22,37 @@ public abstract class EntityModel<TSessionData, TGameLogic> : IMoveControl, IBat
     {
         _sessionData = sessionData ?? throw new ArgumentNullException(nameof(sessionData));
         _gameLogic = gameLogic ?? throw new ArgumentNullException(nameof(gameLogic));
-    }
 
+        _gameLogic.RecalculateMaxHP(_sessionData);
+        _sessionData.MaxStamina = _sessionData.BaseMaxStamina;
+        _sessionData.CurrentHP = _sessionData.MaxHP;
+        _sessionData.CurrentStamina = _sessionData.MaxStamina;
+    }
+    // Характеристики
+    public int Strength => _sessionData.Strength;
+    public int Agility => _sessionData.Agility;
+    public int Vitality => _sessionData.Vitality;
+
+    // Здоровье
     public int MaxHP => _sessionData.MaxHP;
     public int CurrentHP => _sessionData.CurrentHP;
 
+    // Передвижение
     public float MaxWalkingSpeed => _sessionData.MaxWalkingSpeed;
     public float MaxRunningSpeed => _sessionData.MaxRunningSpeed;
     public float MaxSprintingSpeed => _sessionData.MaxSprintingSpeed;
-
     public float MaxJumpHeight => _sessionData.MaxJumpHeight;
 
-    public bool IsBattleMode => _sessionData.IsBattleMode;
-
+    // Уклонение
     public float DodgeDistance => _sessionData.DodgeDistance;
     public float DodgeDuration => _sessionData.DodgeDuration;
     public float DodgeCooldown => _sessionData.DodgeCooldown;
+    
+    // Состояния
+    public bool IsBattleMode => _sessionData.IsBattleMode;
+
+    // Методы
+    public void ApplyDamage(int damage) => _gameLogic.ApplyDamage(_sessionData, damage);
 
     public bool TryStartDodge() => _gameLogic.TryStartDodge(_sessionData);
     public void SetDodging(bool isDodging) => _gameLogic.SetDodging(_sessionData, isDodging);

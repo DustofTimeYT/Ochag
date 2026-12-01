@@ -11,28 +11,8 @@ public class SceneInstaller : MonoBehaviour, IInstaller
     public void InstallBindings(ContainerBuilder builder)
     {
         // 1. Создаём данные сессии (позже их можно будет брать из Config или сейва)
-        var sessionData = new CharacterSessionData
-        {
-            MaxHP = characterConfig.MaxHP,
-            CurrentHP = characterConfig.MaxHP,
+        var sessionData = new CharacterSessionData(characterConfig);
 
-            MaxStamina = characterConfig.MaxStamina,
-            CurrentStamina = characterConfig.MaxStamina,
-            StaminaRegen = characterConfig.StaminaRegen,
-            SprintStaminaCost = characterConfig.SprintStaminaCost,
-            StaminaRecoveryThreshold = characterConfig.StaminaRecoveryThreshold,
-
-            MaxWalkingSpeed = characterConfig.MaxWalkingSpeed,
-            MaxRunningSpeed = characterConfig.MaxRunningSpeed,
-            MaxSprintingSpeed = characterConfig.MaxSprintingSpeed,
-
-            MaxJumpHeight = characterConfig.MaxJumpHeight,
-
-            DodgeDistance = characterConfig.DodgeDistance,
-            DodgeDuration = characterConfig.DodgeDuration,
-            DodgeCooldown = characterConfig.DodgeCooldown,
-            DodgeStaminaCost = characterConfig.DodgeStaminaCost,
-};
 
         CharacterGameLogic characterGameLogic = new();
 

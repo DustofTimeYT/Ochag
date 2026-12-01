@@ -9,6 +9,8 @@ namespace Character
     /// </summary>
     public class CharacterSessionData : EntitySessionData
     {
-
+        public CharacterSessionData(EntityConfig config) : base(config)
+        {
+        }
     }
 }

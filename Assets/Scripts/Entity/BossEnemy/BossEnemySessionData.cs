@@ -8,6 +8,8 @@ namespace BossEnemy
     /// </summary>
     public class BossEnemySessionData : EntitySessionData
     {
-
+        public BossEnemySessionData(EntityConfig config) : base(config)
+        {
+        }
     }
 }

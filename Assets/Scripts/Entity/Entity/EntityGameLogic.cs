@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 
 namespace Entity
 {
@@ -8,6 +7,42 @@ namespace Entity
     /// </summary>
     public abstract class EntityGameLogic
     {
+        private const int HPPerVitality = 10;
+        private const int DamageReductionPercentPerVitality = 1; // 1% за 1 живучесть
+        private const int MaxVitalityDamageReductionPercent = 50; // максимум 50%
+        private const int MinGuaranteedDamage = 0;
+
+        private const float StaminaReductionPerAgility = 0.015f;
+        private const float MaxAgilityStaminaReduction = 0.7f;
+
+
+        /// <summary>
+        /// Пересчитывает максимальное здоровье сущности от базового запаса и Живучести.
+        /// Вызывается при инициализации сессии и при изменении Живучести.
+        /// </summary>
+        public void RecalculateMaxHP(EntitySessionData sessionData)
+        {
+            sessionData.MaxHP = sessionData.BaseMaxHP + sessionData.Vitality * HPPerVitality;
+        }
+
+        /// <summary>
+        /// Наносит урон сущности с учётом неуязвимости при уклонении, Живучести и временной Брони прототипа.
+        /// При полном перекрытии урона броней применяется гарантированный минимум (<see cref="MinGuaranteedDamage"/>).
+        /// </summary>
+        public void ApplyDamage(EntitySessionData sessionData, int rawDamage)
+        {
+            if (sessionData.IsDodging || rawDamage <= 0)
+                return;
+
+            int reductionPercent = Math.Min(sessionData.Vitality * DamageReductionPercentPerVitality, MaxVitalityDamageReductionPercent);
+            int damageAfterVitality = (rawDamage * (100 - reductionPercent) + 50) / 100;
+
+            // TODO: Заменить на расчёт защиты от экипированной брони
+            int finalDamage = Math.Max(damageAfterVitality - sessionData.Armor, MinGuaranteedDamage);
+
+            sessionData.CurrentHP = Math.Max(sessionData.CurrentHP - finalDamage, 0);
+        }
+
         /// <summary>
         /// Восстанавливает выносливость, пока сущность не спринтует, и снимает блокировку усталости при достижении порога.
         /// </summary>
@@ -44,7 +79,7 @@ namespace Entity
                 return false;
 
             float cost = sessionData.SprintStaminaCost * deltaTime;
-            if (TryConsumeStamina(sessionData, cost, requireFullAmount: false))
+            if (TryConsumeStamina(sessionData, cost))
             {
                 if (sessionData.IsBattleMode)
                     sessionData.IsSprinting = true;
@@ -61,7 +96,7 @@ namespace Entity
         /// </summary>
         public bool TryStartDodge(EntitySessionData sessionData)
         {
-            return TryConsumeStamina(sessionData, sessionData.DodgeStaminaCost, requireFullAmount: true);
+            return TryConsumeStamina(sessionData, sessionData.DodgeStaminaCost);
         }
 
         public void SetDodging(EntitySessionData sessionData, bool isDodging)
@@ -70,24 +105,22 @@ namespace Entity
         }
 
         /// <summary>
-        /// Единое правило расхода выносливости: вне боевого режима действия бесплатны.
+        /// Единое правило расхода выносливости с учётом Ловкости (вне боевого режима расход отсутствует).
         /// </summary>
         /// <param name="sessionData">Игровые данные сущности.</param>
         /// <param name="amount">Количество требуемой выносливости.</param>
-        /// <param name="requireFullAmount">Требуется ли полный запас (для рывков/атак) или достаточно остатка > 0 (для потокового спринта).</param>
-        private bool TryConsumeStamina(EntitySessionData sessionData, float amount, bool requireFullAmount)
+        private bool TryConsumeStamina(EntitySessionData sessionData, float amount)
         {
             if (!sessionData.IsBattleMode)
                 return true;
 
-            bool hasEnough = requireFullAmount
-                ? sessionData.CurrentStamina >= amount
-                : sessionData.CurrentStamina > 0f;
+            float reduction = Math.Min(sessionData.Agility * StaminaReductionPerAgility, MaxAgilityStaminaReduction);
+            float finalCost = amount * (1f - reduction);
 
-            if (!hasEnough)
+            if (sessionData.CurrentStamina < finalCost)
                 return false;
 
-            sessionData.CurrentStamina = Math.Max(sessionData.CurrentStamina - amount, 0f);
+            sessionData.CurrentStamina -= finalCost;
             return true;
         }
     }

@@ -8,6 +8,8 @@ namespace CommonEnemy
     /// </summary>
     public class CommonEnemySessionData : EntitySessionData
     {
-
+        public CommonEnemySessionData(EntityConfig config) : base(config)
+        {
+        }
     }
 }
