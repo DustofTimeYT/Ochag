@@ -6,7 +6,7 @@ using UnityEngine;
 /// Абстрактный контроллер базовых действий существ.
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
-public abstract class EntityController : MonoBehaviour
+public abstract class EntityController : MonoBehaviour, IDamageable
 {
     [Header("Ссылки на контроллеры")]
     [SerializeField] protected Animator _animator;
@@ -15,6 +15,8 @@ public abstract class EntityController : MonoBehaviour
     protected ITickable Tickable { get; private set; }
     protected IBattleModeControl BattleModeControl { get; private set; }
     protected IDodgeControl DodgeControl { get; private set; }
+    protected IStatsReadonly Stats { get; private set; }
+    protected IHealthControl HealthControl { get; private set; }
 
     [Header("Настройки физики")]
     [SerializeField] private float _gravity = -20f;
@@ -394,4 +396,9 @@ public abstract class EntityController : MonoBehaviour
     /// </summary>
     /// <returns><see langword="true"/>, если нужно совершить перекат/уворот; иначе — <see langword="false"/>.</returns>
     protected virtual bool ConsumeDodgeInput() => false;
+
+    public virtual void TakeHit(in HitData hit)
+    {
+        HealthControl?.ApplyDamage(hit.Damage);
+    }
 }

@@ -4,13 +4,13 @@ using UnityEngine;
 
 /// <summary>
 /// Абстрактный фасад для связи логики и данных сессии существ с остальной системой.
-/// Реализует <see cref="IMoveControl"/>, <see cref="IHPReadonly"/>.
+/// Реализует <see cref="IMoveControl"/>, <see cref="IHealthReadonly"/>.
 /// </summary>
 /// <typeparam name="TSessionData">Тип данных сессии (наследник <see cref="EntitySessionData"/>).</typeparam>
 /// <typeparam name="TGameLogic">Тип игровой логики (наследник <see cref="EntityGameLogic"/>).</typeparam>
 public abstract class EntityModel<TSessionData, TGameLogic> : 
-    IMoveControl, IBattleModeControl, IDodgeControl,
-    IHPReadonly, IStatsReadonly, IBattleModeReadonly,
+    IMoveControl, IBattleModeControl, IDodgeControl, IHealthControl,
+    IHealthReadonly, IStatsReadonly, IBattleModeReadonly,
     ITickable
     where TSessionData : EntitySessionData
     where TGameLogic : EntityGameLogic
