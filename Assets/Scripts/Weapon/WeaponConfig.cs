@@ -1,0 +1,71 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Конфигурация оружия (меч, топор, лук, огненный шар),
+/// содержащая базовые параметры, серии комбо и контекстные атаки/анимации оружия.
+/// </summary>
+[CreateAssetMenu(fileName = "NewWeaponConfig", menuName = "Configs/Weapon Config")]
+public class WeaponConfig : ScriptableObject
+{
+    [Header("Основные параметры")]
+    [SerializeField] private string _localizationKey;
+    public string LocalizationKey => _localizationKey;
+    
+    [SerializeField] private WeaponType _weaponType = WeaponType.Melee;
+    public WeaponType WeaponType => _weaponType;
+    
+    [SerializeField] private WeaponWeightClass _weightClass = WeaponWeightClass.Medium;
+    public WeaponWeightClass WeightClass => _weightClass;
+
+    [Tooltip("Базовый урон оружия до умножения на Силу и модификатор атаки.")]
+    [Min(1)][SerializeField] private int _baseDamage = 10;
+    public int BaseDamage => _baseDamage;
+
+    [Tooltip("Время (сек) после окончания удара, в течение которого можно продолжить серию комбо.")]
+    [Min(0.05f)][SerializeField] private float _comboResetTime = 0.8f;
+    public float ComboResetTime => _comboResetTime;
+
+
+    [Header("Серии комбо")]
+    [Tooltip("Серия лёгких комбо-атак.")]
+    [SerializeField] private List<AttackData> _lightAttacks = new();
+    public IReadOnlyList<AttackData> LightAttacks => _lightAttacks;
+
+    [Tooltip("Серия тяжёлых / особых комбо-атак.")]
+    [SerializeField] private List<AttackData> _heavyAttacks = new();
+    public IReadOnlyList<AttackData> HeavyAttacks => _heavyAttacks;
+
+
+    [Header("Контекстные атаки (кнопка лёгкой атаки)")]
+    [Tooltip("Атака в прыжке.")]
+    [SerializeField] private AttackData _jumpAttack;
+    public AttackData JumpAttack => _jumpAttack;
+
+    [Tooltip("Атака после уклонения (переката).")]
+    [SerializeField] private AttackData _dodgeAttack;
+    public AttackData DodgeAttack => _dodgeAttack;
+
+    [Tooltip("Контратака после парирования.")]
+    [SerializeField] private AttackData _parryAttack;
+    public AttackData ParryAttack => _parryAttack;
+
+
+    [Header("Боевая стойка и блок оружия")]
+    [Tooltip("Клип боевой стойки на месте (подменяет Idle в BTL Blend Tree).")]
+    [SerializeField] private AnimationClip _combatIdleClip;
+    public AnimationClip CombatIdleClip => _combatIdleClip;
+
+    [Tooltip("Клип боевого бега/передвижения (подменяет Move в BTL Blend Tree).")]
+    [SerializeField] private AnimationClip _combatMoveClip;
+    public AnimationClip CombatMoveClip => _combatMoveClip;
+
+    [Tooltip("Клип удержания блока.")]
+    [SerializeField] private AnimationClip _blockIdleClip;
+    public AnimationClip BlockIdleClip => _blockIdleClip;
+
+    [Tooltip("Клип реакции на удар при удержании блока.")]
+    [SerializeField] private AnimationClip _blockHitClip;
+    public AnimationClip BlockHitClip => _blockHitClip;
+
+}
