@@ -13,12 +13,20 @@ MonoBehaviour:
   m_Name: NewCharacterConfig
   m_EditorClassIdentifier: Assembly-CSharp::CharacterConfig
   _localizationKey: 
-  _maxWalkingSpeed: 3
-  _maxRunningSpeed: 7
-  _maxSprintingSpeed: 10
-  _maxJumpHeight: 2
+  _armor: 0
+  _strength: 10
+  _agility: 10
+  _vitality: 10
   _maxHP: 150
   _maxStamina: 100
   _staminaRegen: 3
   _sprintStaminaCost: 5
   _staminaRecoveryThreshold: 0.2
+  _maxWalkingSpeed: 3
+  _maxRunningSpeed: 7
+  _maxSprintingSpeed: 10
+  _maxJumpHeight: 2
+  _dodgeDistance: 4
+  _dodgeDuration: 0.35
+  _dodgeCooldown: 0.2
+  _dodgeStaminaCost: 20

@@ -21,23 +21,7 @@ public static class AnimatorParams
     public static readonly int HitLeft = Animator.StringToHash("Hit L");
     public static readonly int HitRight = Animator.StringToHash("Hit R");
 
-    // Комбо-атаки (удобно обращаться по индексу удара в комбо)
-    public static readonly int[] LightAttacks =
-    {
-        Animator.StringToHash("ATK L 1"),
-        Animator.StringToHash("ATK L 2"),
-        Animator.StringToHash("ATK L 3"),
-        Animator.StringToHash("ATK L 4"),
-        Animator.StringToHash("ATK L 5")
-    };
-
-    public static readonly int[] HeavyAttacks =
-    {
-        Animator.StringToHash("ATK H 1"),
-        Animator.StringToHash("ATK H 2"),
-        Animator.StringToHash("ATK H 3")
-    };
-
-    public static readonly int JumpAttack = Animator.StringToHash("Jump ATK");
-    public static readonly int DodgeAttack = Animator.StringToHash("Dodge ATK");
+    // Состояния атак (чередующиеся слоты для подмены клипов через AnimatorOverrideController)
+    public static readonly int AttackSlotA = Animator.StringToHash("Attack_A");
+    public static readonly int AttackSlotB = Animator.StringToHash("Attack_B");
 }

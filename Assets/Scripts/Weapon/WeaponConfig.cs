@@ -27,6 +27,15 @@ public class WeaponConfig : ScriptableObject
     public float ComboResetTime => _comboResetTime;
 
 
+    [Header("Визуал и префаб оружия")]
+    [Tooltip("Префаб оружия, который крепится в руку персонажа (WeaponSocket).")]
+    [SerializeField] private GameObject _weaponPrefab;
+
+    /// <summary>
+    /// Префаб оружия для спавна в руке персонажа.
+    /// </summary>
+    public GameObject WeaponPrefab => _weaponPrefab;
+
     [Header("Серии комбо")]
     [Tooltip("Серия лёгких комбо-атак.")]
     [SerializeField] private List<AttackData> _lightAttacks = new();

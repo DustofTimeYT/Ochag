@@ -11,6 +11,7 @@ public abstract class EntityController : MonoBehaviour, IDamageable
     [Header("Ссылки на контроллеры")]
     [SerializeField] protected Animator _animator;
     [SerializeField] protected CharacterController _characterController;
+    [SerializeField] protected EntityWeaponController _weaponController;
     protected IMoveControl MoveControl { get; private set; }
     protected ITickable Tickable { get; private set; }
     protected IBattleModeControl BattleModeControl { get; private set; }
@@ -54,12 +55,20 @@ public abstract class EntityController : MonoBehaviour, IDamageable
     private bool _isRawGrounded;
 
     [Inject]
-    public void Init(IMoveControl moveControl, ITickable tickable, IBattleModeControl battleModeControl, IDodgeControl dodgeControl)
+    public void Init(
+    IMoveControl moveControl,
+    ITickable tickable,
+    IBattleModeControl battleModeControl,
+    IDodgeControl dodgeControl,
+    IStatsReadonly stats,
+    IHealthControl healthControl)
     {
         MoveControl = moveControl;
         Tickable = tickable;
         BattleModeControl = battleModeControl;
         DodgeControl = dodgeControl;
+        Stats = stats;
+        HealthControl = healthControl;
     }
 
     /// <summary>
@@ -113,6 +122,9 @@ public abstract class EntityController : MonoBehaviour, IDamageable
         if (UpdateDodge())
             return;
 
+        if (UpdateAttack())
+            return;
+
         Move();
         Jump();
     }
@@ -161,6 +173,8 @@ public abstract class EntityController : MonoBehaviour, IDamageable
         {
             if (DodgeControl.TryStartDodge())
             {
+                _weaponController?.CancelAttack();
+
                 Vector3 inputDir = GetMoveDirection();
                 if (inputDir.sqrMagnitude > 0.01f)
                 {
@@ -187,6 +201,21 @@ public abstract class EntityController : MonoBehaviour, IDamageable
 
         return false;
     }
+
+    private bool UpdateAttack()
+    {
+        if (_weaponController == null)
+            return false;
+
+        AttackCategory? requestedAttack = ConsumeAttackInput();
+        if (requestedAttack.HasValue)
+        {
+            _weaponController.TryAttack(requestedAttack.Value, _isRawGrounded, _isDodging);
+        }
+
+        return _weaponController.IsAttacking;
+    }
+
 
     // Проверка земли
 
@@ -399,6 +428,13 @@ public abstract class EntityController : MonoBehaviour, IDamageable
 
     public virtual void TakeHit(in HitData hit)
     {
+        _weaponController?.CancelAttack();
         HealthControl?.ApplyDamage(hit.Damage);
     }
+
+    /// <summary>
+    /// Запрашивает выполнение атаки от класса-наследника (игрока или ИИ).
+    /// </summary>
+    /// <returns>Категория запрошенной атаки или <see langword="null"/>, если атака не запрашивалась.</returns>
+    protected virtual AttackCategory? ConsumeAttackInput() => null;
 }

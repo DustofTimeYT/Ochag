@@ -7,26 +7,32 @@ public class SceneInstaller : MonoBehaviour, IInstaller
 {
     public CharacterConfig characterConfig;
     public PlayerController playerController;
+    public WeaponConfig startingWeaponConfig;
 
     public void InstallBindings(ContainerBuilder builder)
     {
-        // 1. Создаём данные сессии (позже их можно будет брать из Config или сейва)
         var sessionData = new CharacterSessionData(characterConfig);
+        var characterGameLogic = new CharacterGameLogic();
 
-
-        CharacterGameLogic characterGameLogic = new();
-
-        // 2. Регистрируем SessionData и EntityModel как синглтоны внутри этой сцены
-        // Указываем, по каким интерфейсам (контрактам) Reflex должен отдавать EntityModel
         builder.RegisterValue(sessionData);
         builder.RegisterValue(characterGameLogic);
         builder.RegisterType(
-           typeof(CharacterModel),
-           new[] { typeof(IMoveControl), typeof(ITickable),
-               typeof(IBattleModeControl), typeof(IDodgeControl) },
-           Lifetime.Singleton,
-           Reflex.Enums.Resolution.Lazy
-       );
+            typeof(CharacterModel),
+            new[]
+            {
+                typeof(IMoveControl), typeof(ITickable),
+                typeof(IBattleModeControl), typeof(IDodgeControl),
+                typeof(IStatsReadonly), typeof(IHealthControl), typeof(IStaminaControl)
+            },
+            Lifetime.Singleton,
+            Reflex.Enums.Resolution.Lazy
+        );
+
+        var weaponSessionData = new WeaponSessionData();
+        var weaponGameLogic = new WeaponGameLogic();
+        var weaponModel = new WeaponModel(weaponSessionData, weaponGameLogic, startingWeaponConfig);
+
+        builder.RegisterValue(weaponModel, new[] { typeof(IWeaponReadonly), typeof(IWeaponControl) });
         builder.RegisterValue(playerController);
     }
 }

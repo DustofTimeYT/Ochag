@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 
 /// <summary>
 /// Модель оружия: хранит текущий конфиг, состояние сессии и делегирует правила в WeaponGameLogic.
@@ -17,6 +18,13 @@ public class WeaponModel : IWeaponReadonly, IWeaponControl, ITickable
     public bool IsAttacking => _sessionData.IsAttacking;
     public AttackData CurrentAttack => _sessionData.CurrentAttack;
 
+    public int ComboIndex => _sessionData.ComboIndex;
+    public AttackCategory? ActiveComboCategory => _sessionData.ActiveComboCategory;
+    public AttackData JumpAttack => _config != null ? _config.JumpAttack : null;
+    public AttackData DodgeAttack => _config != null ? _config.DodgeAttack : null;
+
+    public WeaponConfig CurrentConfig => _config;
+
     public WeaponModel(WeaponSessionData sessionData, WeaponGameLogic gameLogic, WeaponConfig initialConfig = null)
     {
         _sessionData = sessionData;
@@ -34,6 +42,11 @@ public class WeaponModel : IWeaponReadonly, IWeaponControl, ITickable
         _gameLogic.ResetState(_sessionData);
         _config = config;
         OnWeaponChanged?.Invoke();
+    }
+
+    public AttackData PeekComboAttack(AttackCategory category)
+    {
+        return _gameLogic.PeekComboAttack(_sessionData, _config, category);
     }
 
     public AttackData StartComboAttack(AttackCategory category, int attackerStrength)
@@ -62,9 +75,9 @@ public class WeaponModel : IWeaponReadonly, IWeaponControl, ITickable
             : null;
     }
 
-    public int CalculateCurrentAttackDamage()
+    public HitData CreateHitData(Vector3 hitDirection)
     {
-        return _gameLogic.CalculateCurrentAttackDamage(_sessionData, _config);
+        return _gameLogic.CreateHitData(_sessionData, _config, hitDirection);
     }
 
     public void EndAttack()

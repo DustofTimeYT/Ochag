@@ -67,6 +67,17 @@ namespace Entity
         }
 
         /// <summary>
+        /// Пытается потратить выносливость на боевое действие (атаку или блок) с учётом Ловкости.
+        /// </summary>
+        /// <param name="sessionData">Игровые данные сущности.</param>
+        /// <param name="staminaCost">Базовая стоимость действия.</param>
+        /// <returns><see langword="true"/>, если выносливости хватило; иначе — <see langword="false"/>.</returns>
+        public bool TryConsumeActionStamina(EntitySessionData sessionData, float staminaCost)
+        {
+            return TryConsumeStamina(sessionData, staminaCost);
+        }
+
+        /// <summary>
         /// Пытается потратить выносливость на спринт в текущем кадре.
         /// При полном истощении активирует блокировку спринта до частичного восстановления.
         /// </summary>

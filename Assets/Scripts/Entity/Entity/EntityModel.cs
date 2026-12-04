@@ -9,7 +9,7 @@ using UnityEngine;
 /// <typeparam name="TSessionData">Тип данных сессии (наследник <see cref="EntitySessionData"/>).</typeparam>
 /// <typeparam name="TGameLogic">Тип игровой логики (наследник <see cref="EntityGameLogic"/>).</typeparam>
 public abstract class EntityModel<TSessionData, TGameLogic> : 
-    IMoveControl, IBattleModeControl, IDodgeControl, IHealthControl,
+    IMoveControl, IBattleModeControl, IDodgeControl, IHealthControl, IStaminaControl,
     IHealthReadonly, IStatsReadonly, IBattleModeReadonly,
     ITickable
     where TSessionData : EntitySessionData
@@ -54,6 +54,7 @@ public abstract class EntityModel<TSessionData, TGameLogic> :
     // Методы
     public void ApplyDamage(int damage) => _gameLogic.ApplyDamage(_sessionData, damage);
 
+
     public bool TryStartDodge() => _gameLogic.TryStartDodge(_sessionData);
     public void SetDodging(bool isDodging) => _gameLogic.SetDodging(_sessionData, isDodging);
 
@@ -71,4 +72,5 @@ public abstract class EntityModel<TSessionData, TGameLogic> :
     {
         return _gameLogic.TryConsumeSprintStamina(_sessionData, deltaTime);
     }
+    public bool TryConsumeActionStamina(float staminaCost) => _gameLogic.TryConsumeActionStamina(_sessionData, staminaCost);
 }

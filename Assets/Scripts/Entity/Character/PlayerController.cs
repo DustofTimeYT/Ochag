@@ -25,6 +25,8 @@ public class PlayerController : EntityController
 
     private bool _dodgePressed;
 
+    private AttackCategory? _requestedAttack;
+
     private Vector2 _rawMoveInput;
     private Vector2 _smoothedMoveInput;
 
@@ -117,6 +119,18 @@ public class PlayerController : EntityController
             _targetSelector.SwitchTarget(1);
     }
 
+    private void OnLightAttack(InputValue value)
+    {
+        if (value.isPressed)
+            _requestedAttack = AttackCategory.Light;
+    }
+
+    private void OnHeavyAttack(InputValue value)
+    {
+        if (value.isPressed)
+            _requestedAttack = AttackCategory.Heavy;
+    }
+
     // Переопределение виртуальных и абстрактных методов
 
     protected override Vector3 GetMoveDirection()
@@ -172,5 +186,15 @@ public class PlayerController : EntityController
         if (!_dodgePressed) return false;
         _dodgePressed = false;
         return true;
+    }
+
+    protected override AttackCategory? ConsumeAttackInput()
+    {
+        if (!_requestedAttack.HasValue)
+            return null;
+
+        AttackCategory? attack = _requestedAttack;
+        _requestedAttack = null;
+        return attack;
     }
 }
