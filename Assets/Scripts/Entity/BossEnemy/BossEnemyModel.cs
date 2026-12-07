@@ -1,5 +1,6 @@
 using UnityEngine;
 using BossEnemy;
+using Game.Entity;
 
 /// <summary>
 /// Фасад для связи логики и данных сессии босса с остальной системой.

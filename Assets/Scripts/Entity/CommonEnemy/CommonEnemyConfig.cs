@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using Game.Entity;
 
 /// <summary>
 /// Конфигурация для настройки обычного врага в инспекторе

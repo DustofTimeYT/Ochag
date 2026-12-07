@@ -1,56 +1,104 @@
-using Entity;
 using System;
-using UnityEngine;
+using Game.Utils;
 
-/// <summary>
-/// Абстрактный фасад для связи логики и данных сессии существ с остальной системой.
-/// Реализует <see cref="IMoveControl"/>, <see cref="IHPReadonly"/>.
-/// </summary>
-/// <typeparam name="TSessionData">Тип данных сессии (наследник <see cref="EntitySessionData"/>).</typeparam>
-/// <typeparam name="TGameLogic">Тип игровой логики (наследник <see cref="EntityGameLogic"/>).</typeparam>
-public abstract class EntityModel<TSessionData, TGameLogic> : IMoveControl, IBattleModeReadonly, IBattleModeControl, ITickable, IHPReadonly, IDodgeControl
-    where TSessionData : EntitySessionData
-    where TGameLogic : EntityGameLogic
+namespace Game.Entity
 {
-    protected TSessionData _sessionData;
-    protected TGameLogic _gameLogic;
-
-    protected EntityModel(TSessionData sessionData, TGameLogic gameLogic)
+    /// <summary>
+    /// Абстрактный фасад для связи логики и данных сессии существ с контроллерами и UI.
+    /// </summary>
+    /// <typeparam name="TSessionData">Тип данных сессии (наследник <see cref="EntitySessionData"/>).</typeparam>
+    /// <typeparam name="TGameLogic">Тип игровой логики (наследник <see cref="EntityGameLogic"/>).</typeparam>
+    public abstract class EntityModel<TSessionData, TGameLogic> :
+        IMoveControl, IBattleModeControl, IDodgeControl, IHealthControl, IStaminaControl,
+        IHealthReadonly, IStatsReadonly, IBattleModeReadonly,
+        ITickable
+        where TSessionData : EntitySessionData
+        where TGameLogic : EntityGameLogic
     {
-        _sessionData = sessionData ?? throw new ArgumentNullException(nameof(sessionData));
-        _gameLogic = gameLogic ?? throw new ArgumentNullException(nameof(gameLogic));
-    }
+        /// <summary>
+        /// Данные игровой сессии сущности.
+        /// </summary>
+        protected readonly TSessionData SessionData;
 
-    public int MaxHP => _sessionData.MaxHP;
-    public int CurrentHP => _sessionData.CurrentHP;
+        /// <summary>
+        /// Экземпляр правил игровой логики сущности.
+        /// </summary>
+        protected readonly TGameLogic GameLogic;
 
-    public float MaxWalkingSpeed => _sessionData.MaxWalkingSpeed;
-    public float MaxRunningSpeed => _sessionData.MaxRunningSpeed;
-    public float MaxSprintingSpeed => _sessionData.MaxSprintingSpeed;
+        /// <summary>
+        /// Инициализирует модель сущности и рассчитывает стартовые показатели здоровья и выносливости.
+        /// </summary>
+        /// <param name="sessionData">Данные игровой сессии сущности.</param>
+        /// <param name="gameLogic">Экземпляр правил игровой логики.</param>
+        protected EntityModel(TSessionData sessionData, TGameLogic gameLogic)
+        {
+            SessionData = sessionData ?? throw new ArgumentNullException(nameof(sessionData));
+            GameLogic = gameLogic ?? throw new ArgumentNullException(nameof(gameLogic));
 
-    public float MaxJumpHeight => _sessionData.MaxJumpHeight;
+            GameLogic.RecalculateMaxHP(SessionData);
+            SessionData.MaxStamina = SessionData.BaseMaxStamina;
+            SessionData.CurrentHP = SessionData.MaxHP;
+            SessionData.CurrentStamina = SessionData.MaxStamina;
+        }
 
-    public bool IsBattleMode => _sessionData.IsBattleMode;
+        /// <inheritdoc />
+        public int Strength => SessionData.Strength;
 
-    public float DodgeDistance => _sessionData.DodgeDistance;
-    public float DodgeDuration => _sessionData.DodgeDuration;
-    public float DodgeCooldown => _sessionData.DodgeCooldown;
+        /// <inheritdoc />
+        public int Agility => SessionData.Agility;
 
-    public bool TryStartDodge() => _gameLogic.TryStartDodge(_sessionData);
-    public void SetDodging(bool isDodging) => _gameLogic.SetDodging(_sessionData, isDodging);
+        /// <inheritdoc />
+        public int Vitality => SessionData.Vitality;
 
-    public void SetBattleMode(bool isBattleMode)
-    {
-        _sessionData.IsBattleMode = isBattleMode;
-    }
+        /// <inheritdoc />
+        public int MaxHP => SessionData.MaxHP;
 
-    public void Tick(float deltaTime)
-    {
-        _gameLogic.UpdateStaminaRegen(_sessionData, deltaTime);
-    }
+        /// <inheritdoc />
+        public int CurrentHP => SessionData.CurrentHP;
 
-    public bool TrySprint(float deltaTime)
-    {
-        return _gameLogic.TryConsumeSprintStamina(_sessionData, deltaTime);
+        /// <inheritdoc />
+        public float MaxWalkingSpeed => SessionData.MaxWalkingSpeed;
+
+        /// <inheritdoc />
+        public float MaxRunningSpeed => SessionData.MaxRunningSpeed;
+
+        /// <inheritdoc />
+        public float MaxSprintingSpeed => SessionData.MaxSprintingSpeed;
+
+        /// <inheritdoc />
+        public float MaxJumpHeight => SessionData.MaxJumpHeight;
+
+        /// <inheritdoc />
+        public float DodgeDistance => SessionData.DodgeDistance;
+
+        /// <inheritdoc />
+        public float DodgeDuration => SessionData.DodgeDuration;
+
+        /// <inheritdoc />
+        public float DodgeCooldown => SessionData.DodgeCooldown;
+
+        /// <inheritdoc />
+        public bool IsBattleMode => SessionData.IsBattleMode;
+
+        /// <inheritdoc />
+        public void ApplyDamage(int damage) => GameLogic.ApplyDamage(SessionData, damage);
+
+        /// <inheritdoc />
+        public bool TryStartDodge() => GameLogic.TryStartDodge(SessionData);
+
+        /// <inheritdoc />
+        public void SetDodging(bool isDodging) => GameLogic.SetDodging(SessionData, isDodging);
+
+        /// <inheritdoc />
+        public void SetBattleMode(bool isBattleMode) => SessionData.IsBattleMode = isBattleMode;
+
+        /// <inheritdoc />
+        public void Tick(float deltaTime) => GameLogic.UpdateStaminaRegen(SessionData, deltaTime);
+
+        /// <inheritdoc />
+        public bool TrySprint(float deltaTime) => GameLogic.TryConsumeSprintStamina(SessionData, deltaTime);
+
+        /// <inheritdoc />
+        public bool TryConsumeActionStamina(float staminaCost) => GameLogic.TryConsumeActionStamina(SessionData, staminaCost);
     }
 }

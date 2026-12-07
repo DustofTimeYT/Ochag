@@ -1,5 +1,6 @@
 using UnityEngine;
 using CommonEnemy;
+using Game.Entity;
 
 /// <summary>
 /// Фасад для связи логики и данных сессии обычного врага с остальной системой.
