@@ -1,8 +1,18 @@
-﻿/// <summary>
-/// Категория комбо-серии оружия.
-/// </summary>
-public enum AttackCategory
+﻿namespace Game.Weapon
 {
-    Light,
-    Heavy
+    /// <summary>
+    /// Категория основных атак, использующиеся в комбо-серии оружия.
+    /// </summary>
+    public enum AttackCategory
+    {
+        /// <summary>
+        /// Слабая атака.
+        /// </summary>
+        Light,
+
+        /// <summary>
+        /// Сильная атака.
+        /// </summary>
+        Heavy
+    }
 }

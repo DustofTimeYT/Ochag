@@ -1,4 +1,5 @@
 using UnityEngine;
+using Game.Entity;
 
 /// <summary>
 /// Контроллер босса. Отвечает за действия игрового объекта.

@@ -1,11 +1,14 @@
-﻿/// <summary>
-/// Контракт изменения здоровья сущности (получение урона и лечение).
-/// </summary>
-public interface IHealthControl
+﻿namespace Game.Entity
 {
     /// <summary>
-    /// Наносит входящий урон с учётом защиты и состояний сущности.
+    /// Контракт изменения здоровья сущности (получение урона и лечение).
     /// </summary>
-    /// <param name="damage">Базовый урон до вычета защиты.</param>
-    void ApplyDamage(int damage);
+    public interface IHealthControl
+    {
+        /// <summary>
+        /// Наносит входящий урон с учётом защиты и состояний сущности.
+        /// </summary>
+        /// <param name="damage">Базовый урон до вычета защиты.</param>
+        void ApplyDamage(int damage);
+    }
 }

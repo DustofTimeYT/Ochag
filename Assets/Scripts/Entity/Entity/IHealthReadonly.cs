@@ -1,11 +1,18 @@
-﻿
-/// <summary>
-/// Контракт для чтения данных о здоровье сущности.
-/// Реализуется моделью <see cref="EntityModel{TSessionData, TGameLogic}"/>.
-/// </summary>
-public interface IHealthReadonly
+﻿namespace Game.Entity
 {
-    public int MaxHP { get; }
+    /// <summary>
+    /// Контракт только для чтения данных о здоровье сущности.
+    /// </summary>
+    public interface IHealthReadonly
+    {
+        /// <summary>
+        /// Максимальный запас здоровья сущности.
+        /// </summary>
+        int MaxHP { get; }
 
-    public int CurrentHP { get; }
+        /// <summary>
+        /// Текущий запас здоровья сущности.
+        /// </summary>
+        int CurrentHP { get; }
+    }
 }

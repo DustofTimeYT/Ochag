@@ -1,21 +1,26 @@
 ﻿using UnityEngine;
 
-/// <summary>
-/// Визуальное и физическое представление префаба оружия в руке персонажа.
-/// </summary>
-public class WeaponView : MonoBehaviour
+namespace Game.Weapon
 {
-    [Tooltip("Хитбокс лезвия (для оружия ближнего боя).")]
-    [SerializeField] private WeaponHitbox _hitbox;
     /// <summary>
-    /// Триггерный хитбокс лезвия (используется оружием ближнего боя).
+    /// Визуальное и физическое представление префаба оружия в руке персонажа.
     /// </summary>
-    public WeaponHitbox Hitbox => _hitbox;
+    public class WeaponView : MonoBehaviour
+    {
+        [Tooltip("Хитбокс лезвия (для оружия ближнего боя).")]
+        [SerializeField] private WeaponHitbox _hitbox;
 
-    [Tooltip("Точка вылета снаряда (для лука или оружия дальнего боя).")]
-    [SerializeField] private Transform _firePoint;
-    /// <summary>
-    /// Точка спавна снаряда (используется оружием дальнего боя).
-    /// </summary>
-    public Transform FirePoint => _firePoint;
+        /// <summary>
+        /// Триггерный хитбокс лезвия (используется оружием ближнего боя).
+        /// </summary>
+        public WeaponHitbox Hitbox => _hitbox;
+
+        [Tooltip("Точка вылета снаряда (для лука или оружия дальнего боя).")]
+        [SerializeField] private Transform _firePoint;
+
+        /// <summary>
+        /// Точка спавна снаряда (используется оружием дальнего боя).
+        /// </summary>
+        public Transform FirePoint => _firePoint;
+    }
 }
