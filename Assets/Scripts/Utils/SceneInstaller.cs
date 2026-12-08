@@ -1,4 +1,5 @@
 using Game.Character;
+using Game.Combat;
 using Game.Entity;
 using Game.Utils;
 using Game.Weapon;
@@ -9,7 +10,7 @@ using UnityEngine;
 namespace Game.Installers
 {
     /// <summary>
-    /// Временный DI-инсталлер сцены для сборки и регистрации зависимостей игрока и его стартового оружия.
+    /// Временный DI-инсталлер сцены для сборки и регистрации зависимостей игрока, оружия и боевых сервисов.
     /// </summary>
     public class SceneInstaller : MonoBehaviour, IInstaller
     {
@@ -18,8 +19,11 @@ namespace Game.Installers
         [SerializeField] private PlayerController _playerController;
         [SerializeField] private WeaponConfig _startingWeaponConfig;
 
+        [Header("Боевые сервисы сцены")]
+        [SerializeField] private DamagePopupService _damagePopupService;
+
         /// <summary>
-        /// Регистрирует модели, логику, данные сессии и контроллер игрока в DI-контейнере сцены.
+        /// Регистрирует модели, логику, данные сессии и сервисы сцены в DI-контейнере Reflex.
         /// </summary>
         /// <param name="builder">Построитель контейнера зависимостей Reflex.</param>
         public void InstallBindings(ContainerBuilder builder)
@@ -46,6 +50,11 @@ namespace Game.Installers
 
             builder.RegisterValue(weaponModel, new[] { typeof(IWeaponReadonly), typeof(IWeaponControl) });
             builder.RegisterValue(_playerController);
+
+            if (_damagePopupService != null)
+            {
+                builder.RegisterValue(_damagePopupService, new[] { typeof(IDamagePopupService) });
+            }
         }
     }
 }

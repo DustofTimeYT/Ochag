@@ -16,7 +16,7 @@ MonoBehaviour:
   _weaponType: 0
   _weightClass: 2
   _baseDamage: 10
-  _comboResetTime: 0.8
+  _comboResetTime: 0.1
   _weaponPrefab: {fileID: 1010827342164323364, guid: f1730b0d846d856439687484fe7550b8, type: 3}
   _lightAttacks:
   - _animation:
