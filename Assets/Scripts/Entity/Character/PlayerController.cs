@@ -170,6 +170,15 @@ namespace Game.Character
         }
 
         /// <inheritdoc />
+        protected override Vector3? GetFreeLookDirection()
+        {
+            if (_cameraController != null && _cameraController.HasLookInput)
+                return _cameraController.LookDirection;
+
+            return null;
+        }
+
+        /// <inheritdoc />
         protected override bool HasMoveInput() => _rawMoveInput.sqrMagnitude > 0.01f;
 
         /// <inheritdoc />
