@@ -329,6 +329,7 @@ namespace Game.Entity
         private void Move(float speed, Vector3 moveDirection, float stateMultiplier, bool isSprinting)
         {
             Vector3? targetPosition = GetTargetPosition();
+            Vector3? freeLookDirection = GetFreeLookDirection();
 
             if (moveDirection.magnitude < 0.08f)
             {
@@ -342,6 +343,20 @@ namespace Game.Entity
                 if (toTarget.sqrMagnitude > 0.001f)
                 {
                     Quaternion targetRotation = Quaternion.LookRotation(toTarget);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, _rotationSpeed * Time.deltaTime);
+                }
+
+                Vector3 localDirection = transform.InverseTransformDirection(moveDirection) * stateMultiplier;
+                _animator.SetFloat(AnimatorParams.Horizontal, localDirection.x);
+                _animator.SetFloat(AnimatorParams.Vertical, localDirection.z);
+            }
+            else if (!_isBattleMode && freeLookDirection.HasValue && !isSprinting)
+            {
+                Vector3 flatLook = freeLookDirection.Value;
+                flatLook.y = 0f;
+                if (flatLook.sqrMagnitude > 0.001f)
+                {
+                    Quaternion targetRotation = Quaternion.LookRotation(flatLook);
                     transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, _rotationSpeed * Time.deltaTime);
                 }
 
@@ -366,6 +381,7 @@ namespace Game.Entity
             movement.y = _verticalVelocity;
             _characterController.Move(movement * Time.deltaTime);
         }
+
 
         /// <inheritdoc />
         public virtual void TakeHit(in HitData hit)
@@ -411,6 +427,12 @@ namespace Game.Entity
         protected virtual Vector3? GetTargetPosition() => null;
 
         /// <summary>
+        /// Возвращает направление свободного осмотра вне боевого режима (используется игроком при смещении камеры).
+        /// </summary>
+        /// <returns>Вектор направления взгляда или <see langword="null"/>, если свободный осмотр не активен.</returns>
+        protected virtual Vector3? GetFreeLookDirection() => null;
+
+        /// <summary>
         /// Указывает, подаётся ли в данный момент активный ввод движения.
         /// </summary>
         /// <returns><see langword="true"/>, если есть активный ввод движения; иначе — <see langword="false"/>.</returns>
@@ -427,5 +449,6 @@ namespace Game.Entity
         /// </summary>
         /// <returns>Категория запрошенной атаки или <see langword="null"/>, если атака не запрашивалась.</returns>
         protected virtual AttackCategory? ConsumeAttackInput() => null;
+
     }
 }
