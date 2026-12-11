@@ -6,6 +6,33 @@ using UnityEngine;
 public static class ComponentExtensions
 {
     /// <summary>
+    /// Проверяет, назначена ли или внедрена ли обязательная ссылка на объект или интерфейс.
+    /// Если ссылка равна <see langword="null"/>, выводит сообщение об ошибке в консоль.
+    /// </summary>
+    /// <typeparam name="TReference">Тип проверяемой ссылки (класс или интерфейс).</typeparam>
+    /// <param name="owner">Объект-владелец для привязки контекста лога.</param>
+    /// <param name="reference">Проверяемая ссылка.</param>
+    /// <param name="referenceName">Опциональное поясняющее имя зависимости для сообщения об ошибке.</param>
+    /// <returns><see langword="true"/>, если ссылка не равна <see langword="null"/>; иначе — <see langword="false"/>.</returns>
+    public static bool CheckReference<TReference>(
+        this MonoBehaviour owner,
+        TReference reference,
+        string referenceName = null)
+        where TReference : class
+    {
+        if (reference != null)
+            return true;
+
+        string targetName = string.IsNullOrWhiteSpace(referenceName)
+            ? typeof(TReference).Name
+            : referenceName;
+
+        Debug.LogError($"Не назначена или не внедрена зависимость {targetName} у {owner.name}!", owner);
+        return false;
+    }
+
+
+    /// <summary>
     /// Проверяет, назначена ли ссылка на компонент в инспекторе. Если ссылка пустая,
     /// пытается однозначно найти компонент на этом же <see cref="GameObject"/> и выводит предупреждение в консоль.
     /// </summary>

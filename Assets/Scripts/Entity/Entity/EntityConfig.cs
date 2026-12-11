@@ -15,6 +15,16 @@ namespace Game.Entity
         /// </summary>
         public string LocalizationKey => _localizationKey;
 
+
+        [Header("Префаб сущности")]
+        [Tooltip("Префаб сущности с контроллером (PlayerController или EnemyController).")]
+        [SerializeField] private GameObject _prefab;
+
+        /// <summary>
+        /// Префаб сущности для создания на сцене через фабрику.
+        /// </summary>
+        public GameObject Prefab => _prefab;
+
         [Header("Характеристики")]
         // TODO: Перенести в систему экипировки при реализации предметов брони
         [Tooltip("Временное значение брони прототипа; в будущем будет браться из надетой экипировки.")]

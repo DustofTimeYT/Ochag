@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: NewCharacterConfig
   m_EditorClassIdentifier: Assembly-CSharp::CharacterConfig
   _localizationKey: 
+  _prefab: {fileID: 8469086472094798033, guid: 31f9b7b421ad9714db2078ce95acd186, type: 3}
   _armor: 0
   _strength: 10
   _agility: 10

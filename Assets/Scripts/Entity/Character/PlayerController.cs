@@ -1,7 +1,8 @@
 using Game.Camera;
 using Game.Entity;
-using Game.Utils;
+//using Game.Utils;
 using Game.Weapon;
+using Reflex.Attributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,7 +17,6 @@ namespace Game.Character
     {
         [Header("Ссылки на модули игрока")]
         [SerializeField] private TargetSelector _targetSelector;
-        [SerializeField] private IsometricCameraController _cameraController;
 
         [Header("Настройки управления игрока")]
         [Tooltip("Скорость плавного разгона и разворота (6–10 — оптимально).")]
@@ -24,6 +24,9 @@ namespace Game.Character
 
         [Tooltip("Скорость плавного торможения при отпускании клавиш (15–30 — оптимально).")]
         [Range(5f, 40f)][SerializeField] private float _inputStopSpeed = 20f;
+
+        private IsometricCameraController _cameraController;
+        private Transform _cameraTransform;
 
         private bool _jumpPressed;
         private bool _walkPressed;
@@ -35,22 +38,28 @@ namespace Game.Character
         private Vector2 _rawMoveInput;
         private Vector2 _smoothedMoveInput;
 
-        private Transform _cameraTransform;
+        /// <summary>
+        /// Внедряет контроллер изометрической камеры сцены через DI.
+        /// </summary>
+        /// <param name="cameraController">Контроллер камеры на сцене.</param>
+        [Inject]
+        public void Init(IsometricCameraController cameraController)
+        {
+            _cameraController = cameraController;
+            if (_cameraController != null)
+            {
+                _cameraTransform = _cameraController.transform;
+            }
+        }
 
         /// <inheritdoc />
-        protected override void Awake()
+        protected override void Start()
         {
-            base.Awake();
+            base.Start();
             if (!enabled)
                 return;
 
-            if (!CheckValidRef())
-            {
-                enabled = false;
-                return;
-            }
-
-            _cameraTransform = _cameraController.transform;
+            _cameraController.SetTarget(transform, _targetSelector);
         }
 
         /// <inheritdoc />
@@ -78,15 +87,13 @@ namespace Game.Character
             base.Update();
         }
 
-        private bool CheckValidRef()
+        /// <inheritdoc />
+        protected override bool CheckValidRef()
         {
-            bool isCameraAssigned = _cameraController != null;
-            if (!isCameraAssigned)
-            {
-                Debug.LogError($"Не назначена ссылка на {nameof(IsometricCameraController)} у {name}!", this);
-            }
-
-            return this.CheckComponent(ref _targetSelector) & isCameraAssigned;
+            return
+                base.CheckValidRef() &
+                this.CheckComponent(ref _targetSelector) &
+                this.CheckReference(_cameraController);
         }
 
         private void OnMove(InputValue value) => _rawMoveInput = value.Get<Vector2>();
