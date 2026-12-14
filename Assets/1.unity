@@ -133,7 +133,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.66
+      value: 0.120000005
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -176,6 +176,73 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
+--- !u!1 &432149348
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 432149350}
+  - component: {fileID: 432149349}
+  m_Layer: 0
+  m_Name: DummyAreaSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &432149349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432149348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 019dac8f4310d604bb4840bfd5826d98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Spawning.Spawners.PropSpawner
+  _spawnOnStart: 1
+  _areaSettings:
+    _snapToGround: 1
+    _groundCheckDepth: 2
+    _groundLayer:
+      serializedVersion: 2
+      m_Bits: 8
+    _obstacleLayer:
+      serializedVersion: 2
+      m_Bits: 64
+    _clearanceRadius: 0.6
+    _rotationMode: 1
+    _shape: 1
+    _radius: 4
+    _areaSize: {x: 4, y: 4}
+    _height: 2
+  _limitTotalCount: 0
+  _maxTotalCount: 5
+  _sourceMode: 0
+  _manualEntries:
+  - _config: {fileID: 11400000, guid: ad3e456b3f87a2b4b8bbe551c80c81e6, type: 2}
+    _count: 8
+  _presetConfig: {fileID: 0}
+--- !u!4 &432149350
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432149348}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.5, y: 0.23, z: -8.29}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &632092975
 GameObject:
   m_ObjectHideFlags: 0
@@ -363,7 +430,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.66
+      value: 0.120000005
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -754,7 +821,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.66
+      value: 0.120000005
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -826,10 +893,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7becc8e6269ca904c84da5d6eda92c73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Character.PlayerSpawner
+  _spawnOnStart: 1
   _characterConfig: {fileID: 11400000, guid: aabd6fd14e227f0488834ade56571231, type: 2}
   _startingWeaponConfig: {fileID: 11400000, guid: 2ffa1f8dc6553fa4d8ea4953659f6f8a, type: 2}
-  _cameraController: {fileID: 1015159555}
-  _spawnOnStart: 1
+  _pointSettings:
+    _snapToGround: 1
+    _groundCheckDepth: 2
+    _groundLayer:
+      serializedVersion: 2
+      m_Bits: 8
+    _obstacleLayer:
+      serializedVersion: 2
+      m_Bits: 64
+    _clearanceRadius: 0.6
 --- !u!4 &1538043773
 Transform:
   m_ObjectHideFlags: 0
@@ -839,7 +915,7 @@ Transform:
   m_GameObject: {fileID: 1538043771}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.95669, y: 0, z: 1.15397}
+  m_LocalPosition: {x: -0.95669, y: 1.65, z: 0.91}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -903,7 +979,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.66
+      value: 0.120000005
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -960,7 +1036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.66
+      value: 0.120000005
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1017,7 +1093,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.66
+      value: 0.12
       objectReference: {fileID: 0}
     - target: {fileID: 1443673594694511229, guid: 8160e858e2597ed4994ff0ef5a3fdbf3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1077,3 +1153,4 @@ SceneRoots:
   - {fileID: 1260181328}
   - {fileID: 1547246697}
   - {fileID: 1538043773}
+  - {fileID: 432149350}

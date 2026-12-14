@@ -1,33 +1,35 @@
-﻿using Game.Entity;
-using Game.Spawning;
+﻿using System;
+using Game.Entity;
+using Game.Character;
 using Game.Utils;
 using Game.Weapon;
 using Reflex.Core;
 using UnityEngine;
 
-namespace Game.Character
+namespace Game.Spawning.Factories
 {
     /// <summary>
-    /// Фабрика игрового персонажа: переиспользует stateless-логику персонажа и оружия,
+    /// Фабрика игрового персонажа: использует общие stateless-логики из DI,
     /// собирает локальные модели и делегирует инстанцирование в <see cref="FactoryBase"/>.
     /// </summary>
     public class CharacterFactory : FactoryBase, ICharacterFactory
     {
-        private readonly CharacterGameLogic _characterGameLogic = new();
-        private readonly WeaponGameLogic _weaponGameLogic = new();
+        private readonly CharacterGameLogic _characterGameLogic;
+        private readonly WeaponGameLogic _weaponGameLogic;
 
         /// <summary>
         /// Инициализирует фабрику игрового персонажа.
         /// </summary>
-        /// <param name="parentContainer">Родительский DI-контейнер сцены Reflex.</param>
-        /// <param name="tickService">Сервис покадрового обновления моделей.</param>
-        /// <param name="idGenerator">Генератор уникальных технических идентификаторов.</param>
         public CharacterFactory(
             Container parentContainer,
             ITickService tickService,
-            IIdGenerator idGenerator)
+            IIdGenerator idGenerator,
+            CharacterGameLogic characterGameLogic,
+            WeaponGameLogic weaponGameLogic)
             : base(parentContainer, tickService, idGenerator)
         {
+            _characterGameLogic = characterGameLogic ?? throw new ArgumentNullException(nameof(characterGameLogic));
+            _weaponGameLogic = weaponGameLogic ?? throw new ArgumentNullException(nameof(weaponGameLogic));
         }
 
         /// <inheritdoc />

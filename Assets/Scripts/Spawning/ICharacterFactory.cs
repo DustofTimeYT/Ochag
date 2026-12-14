@@ -1,8 +1,8 @@
-﻿using Game.Spawning;
+﻿using Game.Character;
 using Game.Weapon;
 using UnityEngine;
 
-namespace Game.Character
+namespace Game.Spawning
 {
     /// <summary>
     /// Контракт фабрики игрового персонажа.

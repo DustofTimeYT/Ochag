@@ -4,7 +4,7 @@ using Reflex.Core;
 using Reflex.Injectors;
 using UnityEngine;
 
-namespace Game.Spawning
+namespace Game.Spawning.Factories
 {
     /// <summary>
     /// Базовая абстрактная фабрика игровых объектов: генерирует технический ID, инстанцирует префаб,
