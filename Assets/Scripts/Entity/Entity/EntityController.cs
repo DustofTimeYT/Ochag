@@ -39,11 +39,6 @@ namespace Game.Entity
         protected IMoveControl MoveControl { get; private set; }
 
         /// <summary>
-        /// Контракт покадрового обновления модели сущности.
-        /// </summary>
-        protected ITickable Tickable { get; private set; }
-
-        /// <summary>
         /// Контракт управления боевым режимом.
         /// </summary>
         protected IBattleModeControl BattleModeControl { get; private set; }
@@ -77,7 +72,6 @@ namespace Game.Entity
         /// Внедряет контракты управления и чтения состояния сущности через DI.
         /// </summary>
         /// <param name="moveControl">Контракт передвижения и спринта.</param>
-        /// <param name="tickable">Контракт покадрового обновления модели.</param>
         /// <param name="battleModeControl">Контракт боевого режима.</param>
         /// <param name="dodgeControl">Контракт уклонения.</param>
         /// <param name="stats">Контракт чтения характеристик.</param>
@@ -85,14 +79,12 @@ namespace Game.Entity
         [Inject]
         public void Init(
             IMoveControl moveControl,
-            ITickable tickable,
             IBattleModeControl battleModeControl,
             IDodgeControl dodgeControl,
             IStatsReadonly stats,
             IHealthControl healthControl)
         {
             MoveControl = moveControl;
-            Tickable = tickable;
             BattleModeControl = battleModeControl;
             DodgeControl = dodgeControl;
             Stats = stats;
@@ -100,9 +92,9 @@ namespace Game.Entity
         }
 
         /// <summary>
-        /// Инициализирует и валидирует обязательные ссылки на компоненты перед началом работы контроллера.
+        /// Валидирует обязательные компоненты и внедрённые зависимости перед началом работы контроллера.
         /// </summary>
-        protected virtual void Awake()
+        protected virtual void Start()
         {
             if (!CheckValidRef())
             {
@@ -115,23 +107,21 @@ namespace Game.Entity
         /// </summary>
         protected virtual void Update()
         {
-            Tick();
             Locomotion();
         }
 
-        private bool CheckValidRef()
+        /// <summary>
+        /// Проверяет наличие всех обязательных компонентов и DI-зависимостей сущности.
+        /// </summary>
+        /// <returns><see langword="true"/>, если все ссылки валидны; иначе — <see langword="false"/>.</returns>
+        protected virtual bool CheckValidRef()
         {
             return
                 this.CheckComponentInChildren(ref _animator) &
-                this.CheckComponent(ref _characterController);
+                this.CheckComponent(ref _characterController) &
+                this.CheckReference(MoveControl);
         }
 
-        private void Tick()
-        {
-            float deltaTime = Time.deltaTime;
-            Tickable?.Tick(deltaTime);
-            _weaponController?.Tick(deltaTime);
-        }
 
         private void Locomotion()
         {

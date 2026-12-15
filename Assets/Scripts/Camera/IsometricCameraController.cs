@@ -76,12 +76,32 @@ namespace Game.Camera
 
         private void Awake()
         {
-            if (!CheckValidRef())
+            if (_followTarget != null)
             {
-                enabled = false;
-                return;
+                InitializeAnchor();
             }
+        }
 
+        /// <summary>
+        /// Назначает цель слежения и селектор целей (используется спавнером после создания игрока).
+        /// </summary>
+        /// <param name="followTarget">Трансформ заспавненного персонажа.</param>
+        /// <param name="targetSelector">Компонент захвата целей на персонаже.</param>
+        public void SetTarget(Transform followTarget, TargetSelector targetSelector)
+        {
+            _followTarget = followTarget;
+            _targetSelector = targetSelector;
+            _currentVelocity = Vector3.zero;
+            _currentLookOffset = Vector3.zero;
+
+            if (_followTarget != null)
+            {
+                InitializeAnchor();
+            }
+        }
+
+        private void InitializeAnchor()
+        {
             _anchorPosition = _followTarget.position;
             _lastTargetPosition = _anchorPosition;
 
@@ -90,6 +110,7 @@ namespace Game.Camera
                 _baseOffset = transform.position - _anchorPosition;
             }
         }
+
 
         private void LateUpdate()
         {
@@ -176,25 +197,6 @@ namespace Game.Camera
                 _anchorPosition.x = nextAnchor.x;
                 _anchorPosition.z = nextAnchor.z;
             }
-        }
-
-        private bool CheckValidRef()
-        {
-            bool isValid = true;
-
-            if (_followTarget == null)
-            {
-                Debug.LogError($"Не назначена цель слежения (_followTarget) на камере {name}!", this);
-                isValid = false;
-            }
-
-            if (_targetSelector == null)
-            {
-                Debug.LogError($"Не назначен селектор целей (_targetSelector) на камере {name}!", this);
-                isValid = false;
-            }
-
-            return isValid;
         }
 
         private Vector3 CalculateManualLookOffset()
