@@ -1,10 +1,14 @@
 using UnityEngine;
+using Game.Entity;
 
 /// <summary>
 /// Контроллер обычного врага. Отвечает за действия игрового объекта.
-/// Наследует <see cref="EnemyController"/>.
+/// Наследует <see cref="EntityController"/>.
 /// </summary>
-public class CommonEnemyController : EnemyController
+public class CommonEnemyController : EntityController
 {
-
+    protected override Vector3 GetMoveDirection()
+    {
+        throw new System.NotImplementedException();
+    }
 }

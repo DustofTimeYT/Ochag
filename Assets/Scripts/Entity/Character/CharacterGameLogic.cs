@@ -1,14 +1,11 @@
-using AttackingEntity;
-using UnityEngine;
+using Game.Entity;
 
-namespace Character
+namespace Game.Character
 {
     /// <summary>
-    /// Базовый класс логики игрового персонажа.
-    /// Наследует <see cref="AttackingEntityGameLogic"/>.
+    /// Базовый класс правил расчётов и логики игрового персонажа.
     /// </summary>
-    public class CharacterGameLogic : AttackingEntityGameLogic
+    public class CharacterGameLogic : EntityGameLogic
     {
-
     }
 }

@@ -1,0 +1,14 @@
+F:\Ochag\Diagrams~\ClassLibrary1\obj\Debug\net10.0\ClassLibrary1.GeneratedMSBuildEditorConfig.editorconfig
+F:\Ochag\Diagrams~\ClassLibrary1\obj\Debug\net10.0\ClassLibrary1.AssemblyInfoInputs.cache
+F:\Ochag\Diagrams~\ClassLibrary1\obj\Debug\net10.0\ClassLibrary1.AssemblyInfo.cs
+F:\Ochag\Diagrams~\ClassLibrary1\obj\Debug\net10.0\ClassLibrary1.csproj.CoreCompileInputs.cache
+F:\Ochag\Diagrams~\ClassLibrary1\obj\Debug\net10.0\ClassLibrary1.sourcelink.json
+F:\Ochag\Diagrams~\ClassLibrary1\obj\Debug\net10.0\ClassLibrary1.csproj.AssemblyReference.cache
+F:\Ochag\Diagrams~\ClassLibrary1\bin\Debug\net10.0\ClassLibrary1.deps.json
+F:\Ochag\Diagrams~\ClassLibrary1\bin\Debug\net10.0\ClassLibrary1.dll
+F:\Ochag\Diagrams~\ClassLibrary1\bin\Debug\net10.0\ClassLibrary1.pdb
+F:\Ochag\Diagrams~\ClassLibrary1\obj\Debug\net10.0\ClassLibrary1.dll
+F:\Ochag\Diagrams~\ClassLibrary1\obj\Debug\net10.0\refint\ClassLibrary1.dll
+F:\Ochag\Diagrams~\ClassLibrary1\obj\Debug\net10.0\ClassLibrary1.pdb
+F:\Ochag\Diagrams~\ClassLibrary1\obj\Debug\net10.0\ref\ClassLibrary1.dll
+F:\Ochag\Diagrams~\ClassLibrary1\obj\Debug\net10.0\ClassLib.E736BF3C.Up2Date

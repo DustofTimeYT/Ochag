@@ -1,11 +1,13 @@
-﻿using UnityEngine;
+﻿using Game.Entity;
+using UnityEngine;
 
-/// <summary>
-/// Конфигурация для настройки персонажа в инспекторе
-/// (<see cref="EntityConfig"/>).
-/// </summary>
-[CreateAssetMenu(fileName = "NewCharacterConfig", menuName = "Configs/CharacterConfig")]
-public class CharacterConfig : EntityConfig
+namespace Game.Character
 {
-    // Тут будут анимации
+    /// <summary>
+    /// Конфигурация для настройки параметров игрового персонажа в инспекторе.
+    /// </summary>
+    [CreateAssetMenu(fileName = "NewCharacterConfig", menuName = "Configs/CharacterConfig")]
+    public class CharacterConfig : EntityConfig
+    {
+    }
 }
