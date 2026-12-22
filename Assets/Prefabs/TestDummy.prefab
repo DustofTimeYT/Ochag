@@ -168,7 +168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Props.TrainingDummy
   _rigidbody: {fileID: 1807833416710846587}
-  _armor: 0
+  _armor: 90
   _popupOrigin: {fileID: 0}
   _fallbackPopupOffset: {x: 0, y: 1.6, z: 0}
   _visualRoot: {fileID: 0}

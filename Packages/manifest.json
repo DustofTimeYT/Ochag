@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.devtools.mermaid-generator": "file:F:/UnityPackages/mermaid-generator",
     "com.gustavopsantos.reflex": "https://github.com/gustavopsantos/reflex.git?path=/Assets/Reflex/",
     "com.unity.collab-proxy": "2.14.0",
     "com.unity.ide.rider": "3.1.0",
