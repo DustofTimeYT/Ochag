@@ -20,7 +20,7 @@ MonoBehaviour:
   _weaponPrefab: {fileID: 1010827342164323364, guid: f1730b0d846d856439687484fe7550b8, type: 3}
   _lightAttacks:
   - _animation:
-      _clip: {fileID: 7400000, guid: e1ebaa2a8d94c92439e86ed3a73174c9, type: 2}
+      _clip: {fileID: 7400000, guid: 28cc191b69262ea4eaa23639d0adbe22, type: 2}
       _transitionDuration: 0
       _transitionOffset: 0
       _comboWindowStart: 0
@@ -29,7 +29,7 @@ MonoBehaviour:
     _staminaCost: 10
     _effects: []
   - _animation:
-      _clip: {fileID: 7400000, guid: e1ebaa2a8d94c92439e86ed3a73174c9, type: 2}
+      _clip: {fileID: 7400000, guid: 0c8934f2623e372409be80e1c176a97f, type: 2}
       _transitionDuration: 0
       _transitionOffset: 0
       _comboWindowStart: 0
@@ -38,7 +38,7 @@ MonoBehaviour:
     _staminaCost: 10
     _effects: []
   - _animation:
-      _clip: {fileID: 7400000, guid: e1ebaa2a8d94c92439e86ed3a73174c9, type: 2}
+      _clip: {fileID: 7400000, guid: 528c74e7248afcc4dbcb855c4b0d1728, type: 2}
       _transitionDuration: 0
       _transitionOffset: 0
       _comboWindowStart: 0
@@ -46,7 +46,61 @@ MonoBehaviour:
     _damageMultiplier: 1.5
     _staminaCost: 10
     _effects: []
-  _heavyAttacks: []
+  - _animation:
+      _clip: {fileID: 7400000, guid: 8f19be2c43d65a248a11719c24dd0f5f, type: 2}
+      _transitionDuration: 0
+      _transitionOffset: 0
+      _comboWindowStart: 0
+    _projectilePrefab: {fileID: 0}
+    _damageMultiplier: 1.5
+    _staminaCost: 10
+    _effects: []
+  - _animation:
+      _clip: {fileID: 7400000, guid: c142a53c0a501c04f9c445b88efd706d, type: 2}
+      _transitionDuration: 0
+      _transitionOffset: 0
+      _comboWindowStart: 0
+    _projectilePrefab: {fileID: 0}
+    _damageMultiplier: 1.5
+    _staminaCost: 10
+    _effects: []
+  - _animation:
+      _clip: {fileID: 7400000, guid: 5f6d5133d3860fd47a6bd4c4bc40fd49, type: 2}
+      _transitionDuration: 0
+      _transitionOffset: 0
+      _comboWindowStart: 0
+    _projectilePrefab: {fileID: 0}
+    _damageMultiplier: 1.5
+    _staminaCost: 10
+    _effects: []
+  _heavyAttacks:
+  - _animation:
+      _clip: {fileID: 7400000, guid: ade0bd908c896d444899fc7a865fabfd, type: 2}
+      _transitionDuration: 0
+      _transitionOffset: 0
+      _comboWindowStart: 0
+    _projectilePrefab: {fileID: 0}
+    _damageMultiplier: 0
+    _staminaCost: 0
+    _effects: []
+  - _animation:
+      _clip: {fileID: 0}
+      _transitionDuration: 0
+      _transitionOffset: 0
+      _comboWindowStart: 0
+    _projectilePrefab: {fileID: 0}
+    _damageMultiplier: 0
+    _staminaCost: 0
+    _effects: []
+  - _animation:
+      _clip: {fileID: 0}
+      _transitionDuration: 0
+      _transitionOffset: 0
+      _comboWindowStart: 0
+    _projectilePrefab: {fileID: 0}
+    _damageMultiplier: 0
+    _staminaCost: 0
+    _effects: []
   _jumpAttack:
     _animation:
       _clip: {fileID: 0}
@@ -77,7 +131,7 @@ MonoBehaviour:
     _damageMultiplier: 1
     _staminaCost: 15
     _effects: []
-  _combatIdleClip: {fileID: 0}
+  _combatIdleClip: {fileID: 7400000, guid: 1acf5ef19c4c01347b81e778accc1096, type: 2}
   _combatMoveClip: {fileID: 0}
-  _blockIdleClip: {fileID: 0}
-  _blockHitClip: {fileID: 0}
+  _blockIdleClip: {fileID: 7400000, guid: 9baeddcb44ac3054cb778d41aba1df36, type: 2}
+  _blockHitClip: {fileID: 7400000, guid: 7f2ac087ba6d4c149861baa2f7352dc6, type: 2}
