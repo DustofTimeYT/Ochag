@@ -1922,7 +1922,7 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8469086472094798033}
   m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 070a961fabc79b349ab7f77c28538fb8, type: 3}
+  m_Avatar: {fileID: 9000000, guid: 30692391a6f80d540b48698bc4a1fb8d, type: 3}
   m_Controller: {fileID: 9100000, guid: 09dc7cf0f97f0ce4fa2321c941335068, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
@@ -1983,7 +1983,6 @@ MonoBehaviour:
   _checkRadius: 0.05
   _groundCheckOffset: 0.087
   _targetSelector: {fileID: 8306850880604163970}
-  _cameraController: {fileID: 0}
   _inputSmoothSpeed: 8
   _inputStopSpeed: 20
 --- !u!114 &1183767296124713791

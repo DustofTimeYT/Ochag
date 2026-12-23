@@ -1,4 +1,5 @@
-﻿using Game.Combat;
+﻿using AnimationEventNotifies;
+using Game.Combat;
 using Game.Entity;
 using Game.Utils;
 using Reflex.Attributes;
@@ -186,6 +187,11 @@ namespace Game.Weapon
         /// <summary>
         /// Animation Event: включает хитбокс оружия ближнего боя в начале активной фазы удара.
         /// </summary>
+        [GameAnimationEvent(
+            AnimationEventCategory.Combat,
+            "Включить хитбокс оружия",
+            "Активирует триггер нанесения урона на оружии. Ставить в момент начала опасного замаха.")]
+
         public void OnAttackHitboxEnable()
         {
             if (_currentWeaponView != null && _currentWeaponView.Hitbox != null)
@@ -197,6 +203,10 @@ namespace Game.Weapon
         /// <summary>
         /// Animation Event: выключает хитбокс оружия ближнего боя по завершении активной фазы удара.
         /// </summary>
+        [GameAnimationEvent(
+            AnimationEventCategory.Combat,
+            "Выключить хитбокс оружия",
+            "Отключает триггер нанесения урона. Ставить сразу после прохождения основной дуги удара.")]
         public void OnAttackHitboxDisable()
         {
             if (_currentWeaponView != null && _currentWeaponView.Hitbox != null)
@@ -208,6 +218,10 @@ namespace Game.Weapon
         /// <summary>
         /// Animation Event: выпускает снаряд при дальней атаке (лук, огненный шар).
         /// </summary>
+        [GameAnimationEvent(
+            AnimationEventCategory.Combat,
+            "Выстрел / выпуск снаряда",
+            "Создаёт и запускает снаряд (стрелу или заклинание). Ставить в момент отпускания тетивы или выброса руки.")]
         public void OnAttackShoot()
         {
             if (_weaponControl == null || _weaponControl.CurrentAttack == null)
@@ -236,6 +250,11 @@ namespace Game.Weapon
         /// <summary>
         /// Animation Event: завершает текущую фазу удара (окно комбо продолжает отсчитываться).
         /// </summary>
+        [GameAnimationEvent(
+            AnimationEventCategory.Combat,
+            "Окончание атаки",
+            "Завершает текущую атаку, сбрасывает блокировку действий и открывает окно для следующего удара в комбо. Ставить ближе к концу клипа.",
+            false)]
         public void OnAttackEnd()
         {
             _activeSlotHash = 0;

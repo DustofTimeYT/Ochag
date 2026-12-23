@@ -1,8 +1,9 @@
 using Game.Combat;
-using Game.Utils;
+using AnimationEventNotifies;
 using Game.Weapon;
 using Reflex.Attributes;
 using UnityEngine;
+using Game.Utils;
 
 namespace Game.Entity
 {
@@ -278,6 +279,12 @@ namespace Game.Entity
         /// <summary>
         /// Вызывается через Animation Event в кадре отрыва ног от земли.
         /// </summary>
+        [GameAnimationEvent(
+            AnimationEventCategory.Movement,
+            "Отрыв от земли в прыжке",
+            "Придаёт персонажу вертикальный импульс прыжка. Ставить после фазы приседания-замаха в клипе прыжка.",
+            false)]
+
         public void OnJumpTakeoff()
         {
             if (!_isPreparingJump)

@@ -1,5 +1,11 @@
 {
   "dependencies": {
+    "com.devtools.animation-event-notifies": {
+      "version": "file:F:/UnityPackages/animation-event-notifies",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
     "com.gustavopsantos.reflex": {
       "version": "https://github.com/gustavopsantos/reflex.git?path=/Assets/Reflex/",
       "depth": 0,

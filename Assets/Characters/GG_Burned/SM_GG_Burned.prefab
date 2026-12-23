@@ -2753,7 +2753,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   _checkRadius: 0.25
-  _groundCheckOffset: 0.05
+  _groundCheckOffset: 0.1
   _targetSelector: {fileID: -7267695241469321040}
   _inputSmoothSpeed: 8
   _inputStopSpeed: 20

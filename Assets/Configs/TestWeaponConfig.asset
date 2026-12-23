@@ -103,7 +103,7 @@ MonoBehaviour:
     _effects: []
   _jumpAttack:
     _animation:
-      _clip: {fileID: 0}
+      _clip: {fileID: 7400000, guid: ade0bd908c896d444899fc7a865fabfd, type: 2}
       _transitionDuration: 0
       _transitionOffset: 0
       _comboWindowStart: 0
